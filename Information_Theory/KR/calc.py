@@ -154,20 +154,6 @@ def zone_plate_figure():
     plt.close(fig)
 
 
-def formats_figure():
-    names = ["BMP", "PNG", "TIFF", "JPEG 95", "JPEG 50", "JPEG 10"]
-    h = [7.7257, 7.7257, 7.7257, 7.7288, 7.6269, 6.6000]
-    bpp = [8.004, 4.512, 8.000, 2.911, 0.953, 0.268]
-    x = np.arange(len(names))
-    fig, ax = plt.subplots(figsize=(7.2, 2.8))
-    ax.bar(x - 0.2, h, 0.4, label="ентропія гістограми, біт/піксель", color="#4c72b0")
-    ax.bar(x + 0.2, bpp, 0.4, label="фактично в файлі, біт/піксель", color="#dd8452")
-    ax.set_xticks(x, names)
-    ax.legend(fontsize=9, loc="upper right")
-    ax.set_ylim(0, 10)
-    fig.tight_layout()
-    fig.savefig(FIG / "formats.png", dpi=200)
-    plt.close(fig)
 
 
 LAB3 = {"x1": (.15, "110"), "x2": (.10, "000"), "x3": (.12, "010"), "x4": (.07, "1011"), "x5": (.13, "100"),
@@ -347,7 +333,6 @@ if __name__ == "__main__":
     spectrum_figure()
     wavelet_figure()
     zone_plate_figure()
-    formats_figure()
     huffman_tree_figure()
     alpha = part4_gf()
     part4_rs(alpha)
