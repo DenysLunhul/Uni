@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №2</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header><h1>Портал Клієнтських Систем</h1></header>
+    <nav>
+        <a href="#">Головна</a>
+        <a href="#">Форма</a>
+        <a href="#">Контакти</a>
+    </nav>
+    <div class="container">
+        <main id="content">
+            <form action="#" method="POST" class="registration-form">
+                <h2>Реєстрація на курс</h2>
+                <label for="fullname">Повне ім'я:</label>
+                <input type="text" id="fullname" name="fullname" required placeholder="Іван Іванов">
+                <label for="email">Електронна пошта:</label>
+                <input type="email" id="email" name="email" required placeholder="student@univ.edu.ua">
+                <label for="course">Курс навчання:</label>
+                <input type="number" id="course" name="course" min="1" max="6" value="3">
+                <label for="specialty">Спеціальність:</label>
+                <select id="specialty" name="specialty">
+                    <option value="se">Інженерія програмного забезпечення</option>
+                    <option value="cs">Комп'ютерні науки</option>
+                </select>
+                <button type="submit" class="btn-submit">Зареєструватися</button>
+            </form>
+        </main>
+        <aside><h3>Корисні посилання</h3><p>Документація MDN Web Docs</p></aside>
+    </div>
+    <footer><p>&copy; 2026 Університетський курс</p></footer>
+</body>
+</html>

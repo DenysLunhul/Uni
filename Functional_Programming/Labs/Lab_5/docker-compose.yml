@@ -1,0 +1,26 @@
+x-spark: &spark
+  image: apache/spark:4.2.1-scala2.13-java21-ubuntu
+  volumes:
+    - ./data:/data
+    - ./app:/app
+    - ./output:/output
+
+services:
+  spark-master:
+    <<: *spark
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+
+  spark-worker-1:
+    <<: *spark
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 1g spark://spark-master:7077
+    depends_on:
+      - spark-master
+
+  spark-worker-2:
+    <<: *spark
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 1g spark://spark-master:7077
+    depends_on:
+      - spark-master

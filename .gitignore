@@ -1,0 +1,60 @@
+# Єдиний .gitignore на весь репозиторій — окремих по теках не заводимо (правило з CLAUDE.md)
+
+# macOS
+.DS_Store
+._*
+
+# Office: тимчасові файли-замки, поки документ відкритий (~$Звіт.docx)
+~$*
+
+# Редактори
+*.swp
+*~
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Java — артефакти компіляції
+*.class
+out/
+target/
+build/
+hs_err_pid*
+
+# Scala / sbt / Metals
+.bsp/
+.metals/
+.bloop/
+.scala-build/
+project/project/
+project/target/
+project/metals.sbt
+
+# Clojure
+.cpcache/
+.lein-*
+.nrepl-port
+.clj-kondo/.cache/
+.lsp/.cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Логи й секрети
+*.log
+.env
+
+# Згенеровані файли лаб
+Information_Theory/Labs/Lab_1/formats/
+Numerical_Analysis/Labs/Lab_1/randomized/
+Numerical_Analysis/Labs/Lab_1/results/randomized/
+Functional_Programming/Labs/Lab_5/data/
+Functional_Programming/Labs/Lab_5/output/
+Functional_Programming/Labs/Lab_5/app/
